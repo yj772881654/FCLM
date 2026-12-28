@@ -3,36 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#ffffff">
 <title>FCLM · Hugging Visual Prompt and Segmentation Tokens · CVPR 2026</title>
 <meta name="description" content="FCLM connects region-level captioning and pixel-level grounding through consistency learning. Explore the CVPR 2026 paper, visualizations, results and code.">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="style.css">
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation">
-<a href="#top" class="brand"><svg viewBox="0 0 44 38" fill="none" aria-hidden="true"><path fill="#6d49e4" d="M0 15a15 15 0 1 1 15 15H0l3.1-5.9A15 15 0 0 1 0 15Z"/><path fill="#f49063" d="M44 23a15 15 0 1 0-15 15h15l-3.1-5.9A15 15 0 0 0 44 23Z"/><path d="M14 23A15 15 0 0 1 28.4 8 15 15 0 0 1 15.6 30 15 15 0 0 1 14 23Z" fill="#35206e"/></svg> FCLM</a>
-<div class="navlinks">
-<a href="#visualizations">Token maps</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
-<a class="source" href="https://github.com/yj772881654/FCLM" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
-</nav></header>
-<main id="main">
-<div class="hero wrap">
-<div class="intro">
-<p class="eyebrow venue">CVPR 2026</p>
-<h1>Hugging Visual Prompt and Segmentation Tokens<span class="colon">:</span>
-<span class="subtitle">Consistency Learning for Fine-Grained Visual Understanding in MLLMs</span></h1>
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+
+<link rel="stylesheet" href="research.css?v=2"></head>
+<body id="top" class="fclm"><a href="#main" class="skip" data-zh="跳到正文">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="global" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.3" ry="9.25"/><path d="M3 12h18"/></symbol>
+  <symbol id="view" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1.4 1.4 0 0 1 2.1-1.2l13 8a1.4 1.4 0 0 1 0 2.4l-13 8A1.4 1.4 0 0 1 6 20Z"/></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5h5v-5"/></symbol></svg><header class="top">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#overview"><img width="36" height="36" src="icon.svg?v=2" alt="">FCLM</a>
+      <nav id="navigation" aria-label="Main navigation" data-label-zh="主导航">
+        <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#visualizations" data-zh="演示">Demos</a>
+        <a href="#method" data-zh="方法">Method</a>
+        <a href="#results" data-zh="实验结果">Results</a>
+        <a href="#citation" data-zh="引用">Citation</a>
+      </nav>
+      <button id="language" type="button"><svg class="ico"><use href="#global"/></svg><span lang="zh-CN">中文</span></button>
+      <button class="icon-btn" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-label-zh="菜单">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="hero" id="overview"><div class="wrap hero-grid"><div class="intro"><p class="kicker venue">CVPR 2026</p><h1>FC<span>LM</span></h1>
+<p class="subtitle" data-zh="对齐视觉提示与分割标记：面向多模态大语言模型细粒度视觉理解的一致性学习">Hugging Visual Prompt and Segmentation Tokens: Consistency Learning for Fine-Grained Visual Understanding in MLLMs</p>
 <div class="authors"><span>Jing Yang<sup>1*</sup></span> <span>Sen Yang<sup>2*</sup></span> <span>Boqiang Duan<sup>2</sup></span> <span>Ming Dai<sup>2</sup></span> <span>Wei Zhang<sup>2</sup></span> <span>Xiao Tan<sup>2</sup></span> <span>Kunbin Chen<sup>2</sup></span> <span>Wei He<sup>2</sup></span> <span>Jingdong Wang<sup>2</sup></span> <span>Hanli Wang<sup>1†</sup></span> </div>
-<p class="affil"><sup>1</sup> Tongji University <span></span><sup>2</sup> Baidu Inc.</p>
-<p class="credits">* Equal contribution &nbsp; &nbsp; † Corresponding author</p>
+
+<div class="affiliations"><span><sup>1</sup><span data-zh="同济大学">Tongji University</span></span><span><sup>2</sup><span data-zh="百度">Baidu Inc.</span></span></div>
+<p class="credit" data-zh="* 共同第一作者　† 通讯作者">* Equal contribution　† Corresponding author</p>
 <div class="actions">
-<a class="primary btn" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.pdf" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg> Paper <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
-<a class="btn" href="https://github.com/yj772881654/FCLM" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6 1 12l6 6M17 6l6 6-6 6M14 3l-4 18"/></svg> Code</a>
+<a class="primary btn" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.pdf" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg> <span data-zh="论文">Paper</span></a>
+<a class="btn" href="https://github.com/yj772881654/FCLM" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6 1 12l6 6M17 6l6 6-6 6M14 3l-4 18"/></svg> <span data-zh="代码">Code</span></a>
 <a class="btn" href="#citation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3v8h4l-2 6h3l2-7zm11 0h-7v8h4l-2 6h3l2-7z"/></svg> BibTeX</a>
-</div>
-</div>
-<figure class="gallery" aria-label="Qualitative examples from Figure 5" aria-roledescription="carousel" tabindex="0">
+</div></div><figure class="gallery" aria-label="Qualitative examples from Figure 5" aria-roledescription="carousel" tabindex="0">
 <div id="example-view">
 <img id="example" src="static/images/horse.webp" alt="A rider, horse and bystander with colored segmentation masks." fetchpriority="high">
 <span id="point" hidden></span>
@@ -44,11 +51,10 @@
 </div>
 <p id="explanation" aria-live="polite">A rider on horseback passes a person standing by the fence.</p>
 </figcaption>
-</figure>
-</div>
+</figure></div></section>
 <section id="visualizations" class="band">
 <div class="wrap">
-<div class="row section-heading"><div><p class="eyebrow">Token maps &nbsp; / &nbsp; Figure 4</p>
+<div class="row section-heading"><div><p class="kicker" data-zh="演示">Demos</p>
 <h2>Two tokens, one region</h2></div>
 <div class="switch" role="group" aria-label="Choose a scene"><button data-scene="van" aria-pressed="true">Street</button><button data-scene="toy" aria-pressed="false">Dining table</button></div></div>
 <p class="lede">FCLM learns to describe a marked region and to find it again from a description. The position token <code>&lt;pos&gt;</code> and the segmentation token <code>[SEG]</code> focus on the same target.</p>
@@ -63,7 +69,7 @@
 </div>
 </section>
 <section id="method" class="wrap section">
-<p class="eyebrow">Method</p><div class="row section-heading"><h2>Consistency learning in two stages</h2><a class="text-link" href="https://github.com/yj772881654/FCLM/blob/main/TRAINING.md" target="_blank" rel="noopener">Training guide <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
+<p class="kicker" data-zh="方法">Method</p><div class="row section-heading"><h2>Consistency learning in two stages</h2><a class="text-link" href="https://github.com/yj772881654/FCLM/blob/main/TRAINING.md" target="_blank" rel="noopener">Training guide <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
 <p class="lede">The Hybrid Region Extractor encodes a visual prompt as a mask token <code>&lt;mask&gt;</code> for semantic detail and a position token <code>&lt;pos&gt;</code> for shape and location. A shared language model connects these representations to the segmentation token <code>[SEG]</code>.</p>
 <figure class="diagram"><button data-view="training" aria-label="Enlarge training diagram"><img id="training" src="static/images/training.png" width="1945" height="1062" loading="lazy" alt="Figure 2. Stage 1 reconstructs the prompt mask. Stage 2 aligns the position token with the segmentation token."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button></figure>
 <div class="stages"><article><span>01</span><div><h3>Self-reconstruction loss</h3><p>The mask decoder reconstructs the visual prompt mask from <code>&lt;pos&gt;</code>. This teaches the position token to preserve the region’s shape and location.</p></div></article>
@@ -71,8 +77,8 @@
 <div class="figlinks"><button class="text-link" data-figure="overview">Model overview <small>Fig. 1</small> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button><button class="text-link" data-figure="extractor">Hybrid Region Extractor <small>Fig. 3</small> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button></div>
 </section>
 <section id="results" class="wrap section">
-<p class="eyebrow">Results</p>
-<h2>Fine-grained visual understanding</h2>
+<p class="kicker" data-zh="实验结果">Results</p>
+<h2>Benchmark results</h2>
 <p class="lede">Detailed Localized Referring Expression Segmentation (DL-RES) asks a model to segment a region given a detailed description. FCLM achieves <strong>80.3</strong> cIoU with 3B parameters and <strong>82.1</strong> with 7B.</p>
 <div class="tablebox" role="region" aria-label="Selected results for 3B and 7B models" tabindex="0"><table aria-label="Selected paper results">
 <thead><tr><th scope="col">Model</th><th scope="col">RefCOCO<small>val · cIoU</small></th><th scope="col">RefCOCO+<small>val · cIoU</small></th><th scope="col">RefCOCOg<small>val (U) · cIoU</small></th><th scope="col">DL-RES<small>cIoU</small></th><th scope="col">LVIS<small>sIoU</small></th><th scope="col">PACO<small>sIoU</small></th></tr></thead>
@@ -96,10 +102,17 @@
 <span>  year      = {2026}</span>
 }</code></pre>
 </section>
-</main>
-<footer class="wrap row"><span class="brand"><svg viewBox="0 0 44 38" fill="none" aria-hidden="true"><path fill="#6d49e4" d="M0 15a15 15 0 1 1 15 15H0l3.1-5.9A15 15 0 0 1 0 15Z"/><path fill="#f49063" d="M44 23a15 15 0 1 0-15 15h15l-3.1-5.9A15 15 0 0 0 44 23Z"/><path d="M14 23A15 15 0 0 1 28.4 8 15 15 0 0 1 15.6 30 15 15 0 0 1 14 23Z" fill="#35206e"/></svg> FCLM <small>CVPR 2026</small></span><a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer>
-<dialog id="lightbox" aria-labelledby="light-title">
+</main><footer>
+    <div class="wrap">
+      <a class="brand" href="#overview"><img src="icon.svg?v=2" width="28" height="28" alt="">FCLM</a>
+      <small data-zh="同济大学 · 百度">Tongji University &nbsp; · &nbsp; Baidu Inc.</small>
+      <a class="back" href="#overview"><span data-zh="回到顶部">Back to top</span></a>
+    </div>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="light-title">
 <div class="row"><strong id="light-title"></strong><div class="pager"><button class="circle" id="zoom" aria-label="Zoom figure" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button><button class="circle" id="close" aria-label="Close figure"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div>
 <div class="viewport"><img id="full" alt=""></div></dialog>
-<script src="site.js"></script>
+
+<script src="site.js?v=2"></script>
+<script src="research.js?v=2"></script>
 </body></html>

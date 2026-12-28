@@ -77,7 +77,7 @@ function choose(i) {
 }
 function showExample(n) {
   index = (n + examples.length) % examples.length;
-  const item = examples[index];
+  const item = document.documentElement.lang==="zh-CN" ? {...examples[index],text:window.zhSamples[index]} : examples[index];
   pinned = null;
   mark(null);
   byId('example-view').classList.toggle('inset',index >= 2);
@@ -191,13 +191,13 @@ copy.onclick=async()=>{
   clearTimeout(timer);
   try{
     await navigator.clipboard.writeText(bib.textContent);
-    label.textContent='Copied';
+    label.textContent=document.documentElement.lang==='zh-CN'?'已复制':'Copied';
   }catch{
     const range=document.createRange();
     range.selectNodeContents(bib);
     const s=window.getSelection();
     s.removeAllRanges(); s.addRange(range);
-    label.textContent='Text selected';
+    label.textContent=document.documentElement.lang==='zh-CN'?'已选中文本':'Text selected';
   }
   timer=setTimeout(()=>{label.textContent='Copy BibTeX'},2400);
 };
