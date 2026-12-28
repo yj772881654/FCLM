@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Data, weights, logs (not for release)
+data/*
+!data/.gitkeep
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+checkpoints/
+work_dirs/
+outputs/
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Local model downloads, experiment artifacts and environment settings
+/Qwen2.5-VL-*/
+/output/
+wandb/
+.env
+.env.*
+*.pem
+*.key
+*.pkl
+*.npz
+
+# Osprey evaluation annotations downloaded separately
+/FCLM/eval/lvis_val_1k_category.json
+/FCLM/eval/paco_val_1k_category.json
+/FCLM/eval/finetune_refcocog_val_with_mask.json
+/FCLM/eval/description/osprey_answer.json
+/FCLM/eval/*.json.part
+
+# Local captions, generated prompts and visualizations
+captions_refcocog_gt.json
+captions_refcocog_osprey.json
+*_gpt4_data.json
+visualized_image_sam.png
+labels_*.jpg
+attributes_*.jpg
