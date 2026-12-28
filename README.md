@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Hugging_Visual_Prompt_and_Segmentation_Tokens_Consistency_Learning_for_Fine-Grained_CVPR_2026_paper.pdf"><b>Paper</b></a> &nbsp; · &nbsp;
+  <a href="https://yj772881654.github.io/FCLM/"><b>Project Page</b></a> &nbsp; · &nbsp;
   <a href="#results"><b>Results</b></a> &nbsp; · &nbsp;
   <a href="TRAINING.md"><b>Training guide</b></a> &nbsp; · &nbsp;
   <a href="#citation"><b>BibTeX</b></a>
