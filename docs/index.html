@@ -9,7 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
 <link rel="stylesheet" href="style.css?v=2">
 
-<link rel="stylesheet" href="research.css?v=2"></head>
+<link rel="stylesheet" href="research.css?v=2"><link rel="stylesheet" href="refine.css">
+</head>
 <body id="top" class="fclm"><a href="#main" class="skip" data-zh="跳到正文">Skip to content</a>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="global" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.3" ry="9.25"/><path d="M3 12h18"/></symbol>
   <symbol id="view" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1.4 1.4 0 0 1 2.1-1.2l13 8a1.4 1.4 0 0 1 0 2.4l-13 8A1.4 1.4 0 0 1 6 20Z"/></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5h5v-5"/></symbol></svg><header class="top">
@@ -31,7 +32,7 @@
   <main id="main">
 <section class="hero" id="overview"><div class="wrap hero-grid"><div class="intro"><p class="kicker venue">CVPR 2026</p><h1>FC<span>LM</span></h1>
 <p class="subtitle" data-zh="对齐视觉提示与分割标记：面向多模态大语言模型细粒度视觉理解的一致性学习">Hugging Visual Prompt and Segmentation Tokens: Consistency Learning for Fine-Grained Visual Understanding in MLLMs</p>
-<div class="authors"><span>Jing Yang<sup>1*</sup></span> <span>Sen Yang<sup>2*</sup></span> <span>Boqiang Duan<sup>2</sup></span> <span>Ming Dai<sup>2</sup></span> <span>Wei Zhang<sup>2</sup></span> <span>Xiao Tan<sup>2</sup></span> <span>Kunbin Chen<sup>2</sup></span> <span>Wei He<sup>2</sup></span> <span>Jingdong Wang<sup>2</sup></span> <span>Hanli Wang<sup>1†</sup></span> </div>
+<div class="authors"><span><a class="home-link" href="../">Jing Yang</a><sup>1*</sup><a class="scholar-link" href="https://scholar.google.com/citations?user=SQRfRLIAAAAJ&amp;hl=en" aria-label="Jing Yang on Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="M1 9 12 3 23 9 12 15ZM5 12v5q7 6 14 0v-5M22 10v7"/></svg></a></span> <span><a class="academic-link" title="Google Scholar" target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=z5O3DLcAAAAJ&amp;hl=en">Sen Yang</a><sup>2*</sup></span> <span>Boqiang Duan<sup>2</sup></span> <span>Ming Dai<sup>2</sup></span> <span>Wei Zhang<sup>2</sup></span> <span>Xiao Tan<sup>2</sup></span> <span>Kunbin Chen<sup>2</sup></span> <span>Wei He<sup>2</sup></span> <span><a class="academic-link" title="Google Scholar" target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=z5SPCmgAAAAJ&amp;hl=en">Jingdong Wang</a><sup>2</sup></span> <span><a class="academic-link" title="Google Scholar" target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=WioFu64AAAAJ&amp;hl=en">Hanli Wang</a><sup>1†</sup></span> </div>
 
 <div class="affiliations"><span><sup>1</sup><span data-zh="同济大学">Tongji University</span></span><span><sup>2</sup><span data-zh="百度">Baidu Inc.</span></span></div>
 <p class="credit" data-zh="* 共同第一作者　† 通讯作者">* Equal contribution　† Corresponding author</p>
@@ -50,6 +51,7 @@
 <div class="pager"><span id="count" aria-live="polite">01 / 08</span><button class="circle" id="prev" aria-label="Previous example"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7 7-7-7 7-7"/></svg></button><button class="circle" id="next" aria-label="Next example"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
 </div>
 <p id="explanation" aria-live="polite">A rider on horseback passes a person standing by the fence.</p>
+<p class="match-hint" data-zh="点选彩色词语或对应的图像区域，查看两者的关联。">Select a colored phrase or its region in the image.</p>
 </figcaption>
 </figure></div></section>
 <section id="visualizations" class="band">
@@ -71,7 +73,8 @@
 <section id="method" class="wrap section">
 <p class="kicker" data-zh="方法">Method</p><div class="row section-heading"><h2>Consistency learning in two stages</h2><a class="text-link" href="https://github.com/yj772881654/FCLM/blob/main/TRAINING.md" target="_blank" rel="noopener">Training guide <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
 <p class="lede">The Hybrid Region Extractor encodes a visual prompt as a mask token <code>&lt;mask&gt;</code> for semantic detail and a position token <code>&lt;pos&gt;</code> for shape and location. A shared language model connects these representations to the segmentation token <code>[SEG]</code>.</p>
-<figure class="diagram"><button data-view="training" aria-label="Enlarge training diagram"><img id="training" src="static/images/training.png" width="1945" height="1062" loading="lazy" alt="Figure 2. Stage 1 reconstructs the prompt mask. Stage 2 aligns the position token with the segmentation token."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button></figure>
+<div class="hero-select stage-select" role="group" aria-label="Training diagram" data-label-zh="训练流程"><button type="button"  aria-pressed="true" id="stage-both"><span data-zh="完整流程">Both stages</span></button><button type="button"  aria-pressed="false" id="stage-1"><span data-zh="阶段一">Stage 1</span></button><button type="button"  aria-pressed="false" id="stage-2"><span data-zh="阶段二">Stage 2</span></button></div>
+<figure class="diagram"><button data-view="training" aria-label="Enlarge training diagram"><img id="training" src="static/images/training.png" width="1945" height="1080" loading="lazy" alt="Figure 2. Stage 1 reconstructs the prompt mask. Stage 2 aligns the position token with the segmentation token."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button></figure>
 <div class="stages"><article><span>01</span><div><h3>Self-reconstruction loss</h3><p>The mask decoder reconstructs the visual prompt mask from <code>&lt;pos&gt;</code>. This teaches the position token to preserve the region’s shape and location.</p></div></article>
 <article><span>02</span><div><h3>Latent loss</h3><p>We fine-tune only the LLM. Each detailed description becomes a referring expression for grounding. A cosine similarity loss aligns <code>[SEG]</code> with the corresponding <code>&lt;pos&gt;</code>.</p></div></article></div>
 <div class="figlinks"><button class="text-link" data-figure="overview">Model overview <small>Fig. 1</small> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button><button class="text-link" data-figure="extractor">Hybrid Region Extractor <small>Fig. 3</small> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button></div>
@@ -102,6 +105,13 @@
 <span>  year      = {2026}</span>
 }</code></pre>
 </section>
+<aside class="more-research" aria-labelledby="more-title"><div class="wrap">
+      <div class="more-head"><h2 id="more-title" data-zh="相关研究">Related research</h2><a href="../#projects"><span data-zh="杨京 · 所有项目">Jing Yang · All projects</span> ↗</a></div>
+      <div class="more-grid"><a class="next-project" href="../UniFC/"><img src="assets/related/UniFC.svg" alt="" width="38" height="38"><div><strong>UniFC</strong><small data-zh="图像与视频的统一理解">Image and video grounding</small></div><b aria-hidden="true">↗</b></a>
+<a class="next-project" href="../HisTrackMap/"><img src="assets/related/HisTrackMap.svg" alt="" width="38" height="38"><div><strong>HisTrackMap</strong><small data-zh="地图要素的时序跟踪">Temporal map tracking</small></div><b aria-hidden="true">↗</b></a>
+<a class="next-project" href="../MGMapNet/"><img src="assets/related/MGMapNet.svg" alt="" width="38" height="38"><div><strong>MGMapNet</strong><small data-zh="多粒度高精地图构建">Vectorized HD mapping</small></div><b aria-hidden="true">↗</b></a>
+</div>
+    </div></aside>
 </main><footer>
     <div class="wrap">
       <a class="brand" href="#overview"><img src="icon.svg?v=2" width="28" height="28" alt="">FCLM</a>
@@ -113,6 +123,7 @@
 <div class="row"><strong id="light-title"></strong><div class="pager"><button class="circle" id="zoom" aria-label="Zoom figure" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg></button><button class="circle" id="close" aria-label="Close figure"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div>
 <div class="viewport"><img id="full" alt=""></div></dialog>
 
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 <script src="research.js?v=2"></script>
+<script defer src="refine.js"></script>
 </body></html>

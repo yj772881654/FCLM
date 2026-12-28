@@ -59,6 +59,8 @@ let index = 0;
 let pinned = null;
 const point = byId('point');
 function mark(i) {
+  gallery.querySelectorAll('.word').forEach((el,j)=>el.classList.toggle('matched',j===i));
+
   point.hidden = i === null;
   if (i === null) return;
   const [color,x,y] = examples[index].regions[i];
@@ -105,7 +107,31 @@ function showExample(n) {
   });
 }
 byId('example').addEventListener('load',()=>mark(pinned));
-byId('example').addEventListener('click',()=>choose(null));
+// Use the same normalized locations for image and caption interactions.
+const sampleImage=byId('example');
+function regionAt(e) {
+ const r=sampleImage.getBoundingClientRect();
+ const ratio=sampleImage.naturalWidth/sampleImage.naturalHeight;
+ if(!ratio)return null;
+ const w=index<2?r.width:Math.min(r.width,ratio*r.height);
+ const h=index<2?r.height:Math.min(r.height,r.width/ratio);
+ const px=e.clientX-r.left-r.width/2, py=e.clientY-r.top-r.height/2;
+ let best=null, distance=Math.max(23,Math.min(w,h)*.15);
+ examples[index].regions.forEach(([,x,y],i)=>{
+   const d=Math.hypot(px-(x-50)*w/100,py-(y-50)*h/100);
+   if(d<distance){best=i; distance=d;}
+ });
+ return best;
+}
+sampleImage.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return;
+ const i=regionAt(e);
+ sampleImage.style.cursor=i===null?'default':'pointer';
+ mark(i??pinned);
+});
+sampleImage.addEventListener('pointerleave',()=>mark(pinned));
+sampleImage.addEventListener('click',e=>choose(regionAt(e)));
+
 byId('prev').onclick = ()=>showExample(index-1);
 byId('next').onclick = ()=>showExample(index+1);
 gallery.addEventListener('keydown',e=>{
